@@ -1,0 +1,19 @@
+
+
+kids = input().split()
+n = int(input())
+index_remove = len(kids) % n
+end = 0
+from_next = n
+while len(kids) > 1:
+    if end == 0:
+        index_remove = n % len(kids) - 1
+        end += 1
+        from_next = n % len(kids)
+        print(f"Removed {kids.pop(index_remove)}")
+        continue
+    index_remove = from_next % len(kids)
+    from_next = n % len(kids)
+    print(f"Removed {kids.pop(index_remove)}")
+
+print(f"Last is {"".join(kids)}")
