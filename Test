@@ -1,19 +1,40 @@
+from project.robot import Robot
+from unittest import TestCase, main
+
+class TestRobot(TestCase):
+    def setUp(self):
+        self.robot = Robot("M","Military", 100, 500)
+
+    def test_init(self):
+        self.assertEqual(self.robot.robot_id, "M")
+        self.assertEqual(self.robot.category, "Military")
+        self.assertEqual(self.robot.available_capacity, 100)
+        self.assertEqual(self.robot.price, 500)
+
+    def test_category(self):
+        with self.assertRaises(ValueError) as ex:
+            self.robot.category = "Health"
+        self.assertEqual("Category should be one of '['Military', 'Education', 'Entertainment', 'Humanoids']'", str(ex.exception))
+
+    def test_price(self):
+        with self.assertRaises(ValueError) as ex:
+            self.robot.price = -1
+        self.assertEqual("Price cannot be negative!", str(ex.exception))
+
+    def test_no_upgrade(self):
+        self.robot.hardware_upgrades = ["HDD"]
+        result = self.robot.upgrade("HDD", 150.00)
+        self.assertEqual("Robot M was not upgraded.", result )
+
+    def test_upgrade(self):
+        self.robot.hardware_upgrades = ["HDD"]
+        result = self.robot.upgrade("GPU", 350.00)
+        self.assertEqual("Robot M was upgraded with GPU.", result )
+        self.assertEqual(["HDD", "GPU"], self.robot.hardware_upgrades)
+        self.assertEqual(1025.0, self.robot.price)
+
+    
+if __name__ == '__main__':
+    main()
 
 
-kids = input().split()
-n = int(input())
-index_remove = len(kids) % n
-end = 0
-from_next = n
-while len(kids) > 1:
-    if end == 0:
-        index_remove = n % len(kids) - 1
-        end += 1
-        from_next = n % len(kids)
-        print(f"Removed {kids.pop(index_remove)}")
-        continue
-    index_remove = from_next % len(kids)
-    from_next = n % len(kids)
-    print(f"Removed {kids.pop(index_remove)}")
-
-print(f"Last is {"".join(kids)}")
